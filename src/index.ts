@@ -21,6 +21,7 @@ import { PostgresLeaderboardAnnouncementDeliveryService } from "./database/leade
 import { PostgresJournalService } from "./database/journal-service.js";
 import { PostgresGlossaryService } from "./database/glossary-service.js";
 import { PostgresAfkService } from "./database/afk-service.js";
+import { PostgresPingReplyService } from "./database/ping-reply-service.js";
 import { DiscordRoleRewardCoordinator } from "./bot/role-reward-coordinator.js";
 import {
   loadBotConfig,
@@ -69,6 +70,7 @@ async function main(): Promise<void> {
     const journalService = new PostgresJournalService(pool);
     const glossaryService = new PostgresGlossaryService(pool);
     const afkService = new PostgresAfkService(pool);
+    const pingReplyService = new PostgresPingReplyService(pool);
     const journalConfig = loadJournalConfig();
     const leaderboardAnnouncementDeliveryService =
       new PostgresLeaderboardAnnouncementDeliveryService(pool);
@@ -102,6 +104,7 @@ async function main(): Promise<void> {
         journalService,
         glossaryService,
         afkService,
+        pingReplyService,
         analysisService: journalConfig.openAiApiKey
           ? new DiscordAnalysisService(new OpenAiAnalysisSummarizer(
               journalConfig.openAiApiKey, journalConfig.openAiModel,

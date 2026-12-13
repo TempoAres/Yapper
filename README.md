@@ -8,6 +8,8 @@ simple architecture intended to be approachable for a first-time bot developer.
 
 - Discord login and guild-scoped slash-command deployment.
 - `/ping`, which replies with `Yap.`
+- Direct @Yapper mentions get a random greeting from 50 built-in replies and
+  any replies added by server administrators with `/pingreply add`.
 - `/cmd`, which lists every user-facing command by category.
 - `?g <query>`, which replies with a safely encoded Google search link.
 - `?calc <expression>`, a safe basic calculator with `pi`, parentheses,
@@ -338,6 +340,18 @@ time it pings only the reminder creator in the channel where the reminder was
 set. A member can keep up to ten pending reminders per server. Reminders survive
 bot and VPS restarts, and temporary Discord delivery failures are retried with
 increasing delays.
+
+## Ping replies
+
+Mention @Yapper anywhere in a server message for one random greeting. Yapper
+skips the previous pick for that server. Bot messages, webhooks, mass mentions
+and replies without an explicit @Yapper mention don't trigger greetings.
+
+Administrators can add a reply with `/pingreply add text:Who's asking? 👀`.
+The confirmation is private. Replies must contain 1–500 characters, are saved
+per server in PostgreSQL and enter rotation immediately. Duplicate replies are
+ignored. Server emoji shortcodes such as `:clean_dance:` work, and replies
+never send mention notifications.
 
 ## Server glossary
 

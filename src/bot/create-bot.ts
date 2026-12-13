@@ -21,6 +21,7 @@ import { registerMessageXpListener } from "./message-xp-listener.js";
 import { registerMessageEmojiListener } from "./message-emoji-listener.js";
 import { registerReactionListener } from "./reaction-listener.js";
 import { registerAfkListener } from "./afk-listener.js";
+import { registerPingReplyListener } from "./ping-reply-listener.js";
 import { registerCalculatorListener } from "./calculator-listener.js";
 
 export async function startBot(
@@ -48,6 +49,7 @@ export async function startBot(
   registerGoogleSearchListener(client);
   registerCalculatorListener(client);
   registerAfkListener(client, context.afkService);
+  registerPingReplyListener(client, context.pingReplyService);
   registerMessageEmojiListener(client, context.emojiService);
   if (context.journalConfig.targetUserId) {
     registerJournalListener(

@@ -6,6 +6,7 @@ import { createDatabasePool } from "../src/database/pool.js";
 import { PostgresXpService } from "../src/database/postgres-xp-service.js";
 import { PostgresReactionService } from "../src/database/reaction-service.js";
 import { PostgresReminderService } from "../src/database/reminder-service.js";
+import { PostgresPingReplyService } from "../src/database/ping-reply-service.js";
 
 function requireCondition(condition: unknown, message: string): asserts condition {
   if (!condition) {
@@ -52,6 +53,24 @@ async function verify(): Promise<void> {
           ($1, $3, '2026-07-20', 1000)
       `,
       [guildId, firstUserId, secondUserId],
+    );
+
+    const pingReplies = new PostgresPingReplyService(pool);
+    const greeting = "Is this thing on?";
+    requireCondition(
+      await pingReplies.addReply(guildId, `  ${greeting}  `, firstUserId),
+      "A new ping reply could not be saved.",
+    );
+    requireCondition(
+      !(await pingReplies.addReply(guildId, greeting, secondUserId)),
+      "The same ping reply was saved twice.",
+    );
+    // Choose the last entry to exercise the stored reply after a fresh start.
+    const restarted = new PostgresPingReplyService(pool, () => 0.99999);
+    requireCondition(
+      (await restarted.pickReply(guildId)) === greeting &&
+        (await restarted.pickReply(`${guildId}-other`)) !== greeting,
+      "A saved ping reply was missing or visible in a different server.",
     );
 
     const leaderboardService = new PostgresLeaderboardService(

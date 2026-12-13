@@ -16,6 +16,7 @@ import {
 } from "./leaderboard.js";
 import { leaderboardSummaryCommand } from "./leaderboard-summary.js";
 import { pingCommand } from "./ping.js";
+import { pingReplyCommand } from "./ping-reply.js";
 import { rankCommand } from "./rank.js";
 import { reactionCommand } from "./reactions.js";
 import { recentCommand } from "./recent.js";
@@ -29,6 +30,7 @@ import { xpCommand } from "./xp.js";
 export const commands: readonly BotCommand[] = [
   analyzeCommand,
   pingCommand,
+  pingReplyCommand,
   gamesCommand,
   gameCommand,
   scoreCommand,

@@ -17,6 +17,7 @@ import type { ReminderService } from "../services/reminders/reminder-service.js"
 import type { JournalService } from "../services/journal/journal-service.js";
 import type { GlossaryService } from "../services/glossary/glossary-service.js";
 import type { AfkService } from "../services/afk/afk-service.js";
+import type { PingReplyService } from "../services/ping-replies.js";
 import type { AnalysisService } from "../services/analyze/analysis-service.js";
 
 export interface JournalCommandConfig {
@@ -41,6 +42,7 @@ export interface CommandContext {
   journalService: JournalService;
   glossaryService: GlossaryService;
   afkService: AfkService;
+  pingReplyService: PingReplyService;
   journalConfig: JournalCommandConfig;
 }
 
