@@ -28,7 +28,7 @@ const commandGroups = [
   },
   {
     name: "Leaderboard wins",
-    commands: "/wins daily, /wins weekly, /wins monthly, /wins yearly",
+    commands: "/wins daily, /wins weekly, /wins monthly, /wins yearly, /winss",
   },
   {
     name: "Reaction leaderboards",

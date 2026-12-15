@@ -25,6 +25,7 @@ import { resetCommand } from "./reset.js";
 import { rewardsCommand } from "./rewards.js";
 import { timestampCommand } from "./timestamp.js";
 import { winsCommand } from "./wins.js";
+import { winsSummaryCommand } from "./wins-summary.js";
 import { xpCommand } from "./xp.js";
 
 export const commands: readonly BotCommand[] = [
@@ -54,6 +55,7 @@ export const commands: readonly BotCommand[] = [
   rewardsCommand,
   timestampCommand,
   winsCommand,
+  winsSummaryCommand,
   xpCommand,
 ];
 

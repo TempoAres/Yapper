@@ -42,6 +42,7 @@ describe("command guide", () => {
     assert.match(json.fields?.[3]?.value ?? "", /`\/last monthly`/);
     assert.match(json.fields?.[5]?.value ?? "", /`\/wins weekly`/);
     assert.match(json.fields?.[5]?.value ?? "", /`\/wins daily`/);
+    assert.match(json.fields?.[5]?.value ?? "", /`\/winss`/);
     assert.match(json.fields?.[8]?.value ?? "", /`\/reset info`/);
     assert.match(json.fields?.[9]?.value ?? "", /`\/reminder set`/);
     const glossary = json.fields?.find((field) => field.name === "Glossary");

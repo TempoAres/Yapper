@@ -37,6 +37,7 @@ simple architecture intended to be approachable for a first-time bot developer.
 - `/last daily|weekly|monthly|yearly` for the previous completed XP leaderboard.
 - `/top daily|weekly|monthly|yearly` for each member's best historical activity period.
 - `/wins daily|weekly|monthly|yearly` for completed XP leaderboard first-place finishes.
+- `/winss` for the top three daily, weekly, and monthly win totals in one compact embed.
 - `/react received|given` leaderboards with deduplicated reaction tracking.
 - `/emoji all|daily|weekly|monthly|yearly` message-emoji leaderboards with Top Users
   and Top Emojis views.
